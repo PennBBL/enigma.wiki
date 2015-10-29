@@ -1,1 +1,1 @@
-Welcome to the enigma wiki!
+ENIGMA project for SZ vs. HC cortical analysis
