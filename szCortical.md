@@ -5,6 +5,7 @@ Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
 the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
 study
+
 *output: CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
 
 Step 2: Quality Checking Cortical Measures
