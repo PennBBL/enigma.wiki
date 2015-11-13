@@ -38,10 +38,10 @@ Step 3: Generate Summary Statistics and Histogram Plots
 * output: histograms and summary statistics for thickness and sa measures (series of PNG image files)
 
 Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
-* scripts: preproc.csh, subjects.fsgd template
+* scripts: preproc_SZ_HC.csh, subjects.fsgd template
   * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
-* Move the script preproc.sh to the parent folder of your FreeSurfer output, and within this parent directory, create another folder for the surface script output
-* open the preproc.sh script in any text editor and edit the environment parameters
+* Move the script preproc_SZ_HC.csh to the parent folder of your FreeSurfer output, and within this parent directory, create another folder for the surface script output
+* open the preproc_SZ_HC.csh script in any text editor and edit the environment parameters
   * setenv FREESURFER_HOME /usr/local/freesurfer-5.3.0_64bit
   * setenv SUBJECTS_DIR /usr/enigma/FSoutput
   * set outfolder="/usr/enigma/FSoutput/SURF"
@@ -49,5 +49,5 @@ Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 * run: ls -d ../*/ | awk -F/ '{print "Input", $2, "BD", NR, "0"}' >> subjects.fsgd
 * Open subjects.fsgd and remove all lines in the text file for subjects that were marked as poorly
 segmented in the QC Steps
-* run the script: tcsh preproc.csh subjects
+* run the script: tcsh preproc_SZ_HC.csh subjects
   * should output a series of .mgh files
