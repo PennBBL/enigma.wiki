@@ -2,40 +2,52 @@ ENIGMA project for SZ vs. HC cortical analysis
 Note: all scripts are under SZCortical in the ENIGMA repository
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
+
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
-*path: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+
+* path: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
 the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
 study
-*run: sh extract.sh
-*output: 2 csv files listing cortical thickness and surface area measures
-**first row header describes extracted regions
-**CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
-**if there were other files in your parent directory, make sure to remove those rows
+* run: sh extract.sh
+* output: 2 csv files listing cortical thickness and surface area measures
+  1. first row header describes extracted regions
+  2. CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
+  3. if there were other files in your parent directory, make sure to remove those rows
 
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
-* scripts: outliers.R
-* R --no-save --slave < outliers.R > outliers.log
+* generate a log file of preliminary outliers before beginning formal QA
+* scripts: outliers.R (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs)
+* run: R --no-save --slave < outliers.R > outliers.log
 External Surface Method
-*scripts: fsqc.sh
-* script fsqc.sh will create a webpage with lateral and medial snapshots of pial surface
-reconstructions colored with cortical labels.
+* create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels
+* scripts: fsqc.sh (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs)
+* create a scripts directory under your subjects directory, within it run: source /Parent_Folder/scripts/fsqc.sh
+* the script will output for .tif files for each subject and a website called index.html
+* view the images using: firefox index.html and scan each for poor labelling
+  * refer to the desikan killiany atlas for proper labelling
 * If cortical labels are bad:
-**Open the data file CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv in Excel
-**Mark poorly segmented cortical regions with "NA" (without the quotes) in BOTH CSV files
-**If the whole subject is poorly segmented (like in the example) you can delete the subject's row from the data files or mark all of the entries in a subject's row with "NA".
+  1. Open the data file CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv in Excel
+  2. Mark poorly segmented cortical regions with "NA" (without the quotes) in BOTH CSV files
+  3. If the whole subject is poorly segmented you can delete the subject's row from the data files or mark all of the entries in a subject's row with "NA".
 
 Step 3: Generate Summary Statistics and Histogram Plots
 * scripts: ENIGMA_CortexROI_plots.R
-* R --no-save --slave < ENIGMA_CortexROI_plots.R
-* output: histograms and summary statistics for thickness and sa measures
+* run in a folder with both of your csv files: R --no-save --slave < ENIGMA_CortexROI_plots.R (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/final_output/SZ_histograms/)
+* output: histograms and summary statistics for thickness and sa measures (series of PNG image files)
 
 Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 * scripts: preproc.csh, subjects.fsgd template
-*create a dummy matrix: #Assuming your SURF folder in one directory below the FreeSrufer
-output files (ie ../)
-ls -d ../*/ | awk -F/ '{print "Input", $2, "BD", NR, "0"}' >> subjects.fsgd
-*Remove all lines in the subjects.fsgd text file for subjects that were marked as poorly
+  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+* Move the script preproc.sh to the parent folder of your FreeSurfer output, and within this parent directory, create another folder for the surface script output
+* open the preproc.sh script in any text editor and edit the environment parameters
+  * setenv FREESURFER_HOME /usr/local/freesurfer-5.3.0_64bit
+  * setenv SUBJECTS_DIR /usr/enigma/FSoutput
+  * set outfolder="/usr/enigma/FSoutput/SURF"
+* move subjects.fsgd to your output folder and create a dummy matrix (Assuming your output folder is one directory below the FreeSurfer parent folder)
+* run: ls -d ../*/ | awk -F/ '{print "Input", $2, "BD", NR, "0"}' >> subjects.fsgd
+* Open subjects.fsgd and remove all lines in the text file for subjects that were marked as poorly
 segmented in the QC Steps
-*run the script: tcsh preproc.csh subjects
+* run the script: tcsh preproc.csh subjects
+  * should output a series of .mgh files
