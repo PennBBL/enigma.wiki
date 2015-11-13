@@ -68,7 +68,7 @@ Necessary files (all in same directory):
 using the install.packages command. The R "library" command can then be used to make the package available within R
     * install.packages("ppcor")
     * library(ppcor)
-  *run in R: source("SZ_CortReg_20150522.R")
+  * run in R: source("SZ_CortReg_20150522.R")
 
 Output
 * EffectSizes and Models .Rdata files that just store effect sizes and full model statistics
