@@ -1,12 +1,17 @@
 ENIGMA project for SZ vs. HC cortical analysis
+Note: all scripts are under SZCortical in the ENIGMA repository
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
+*path: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
 the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
 study
-
-*output: CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
+*run: sh extract.sh
+*output: 2 csv files listing cortical thickness and surface area measures
+**first row header describes extracted regions
+**CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
+**if there were other files in your parent directory, make sure to remove those rows
 
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
