@@ -1,5 +1,7 @@
 ENIGMA project for SZ vs. HC cortical analysis
-Note: all scripts are under SZCortical in the ENIGMA repository
+* Note: all scripts are under SZCortical in the ENIGMA repository
+
+**Preliminary before analyses**
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
@@ -51,3 +53,23 @@ Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 segmented in the QC Steps
 * run the script: tcsh preproc_SZ_HC.csh subjects
   * should output a series of .mgh files
+
+**Effect Size Rankings for Population-based Cohorts**
+
+Objective: association analysis for the cortical regions
+
+Necessary files (all in same directory):
+* CorticalMeasuresENIGMA_ThickAvg.csv
+* CorticalMeasuresENIGMA_SurfAvg.csv
+* Covariates.csv
+  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/SZ_EFFECT_SIZE/raw_files
+* script: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/SZ_EFFECT_SIZE/progs/SZ_CortReg_08062015.R
+  * Before running the code the first time, you need to download & install the ppcor package,
+using the install.packages command. The R "library" command can then be used to make the package available within R
+    * install.packages("ppcor")
+    * library(ppcor)
+  *run in R: source("SZ_CortReg_20150522.R")
+
+Output
+* EffectSizes and Models .Rdata files that just store effect sizes and full model statistics
+* The model statistics can be used for follow-up analyses
