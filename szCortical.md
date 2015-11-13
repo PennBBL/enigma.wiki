@@ -1,7 +1,7 @@
 ENIGMA project for SZ vs. HC cortical analysis
 * Note: all scripts are under SZCortical in the ENIGMA repository
 
-**Preliminary before analyses**
+**Before Analyses**
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
@@ -73,3 +73,25 @@ using the install.packages command. The R "library" command can then be used to 
 Output
 * EffectSizes and Models .Rdata files that just store effect sizes and full model statistics
 * The model statistics can be used for follow-up analyses
+
+**Associations of cortical gray matter thickness and negative/positive symptoms**
+
+Necessary files
+* CorticalMeasuresENIGMA_ThickAvg.csv
+* Covariates.csv
+  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/ENIGMA_NEG_POS/Covariates.csv
+* Script: 03b_negposSymp_full.R
+  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+  * run: source('03b_negposSymp_full_20141103.R')
+
+Output
+* histogram_of_SANS_GLOBAL.png
+* histogram_of_SAPS_GLOBAL.png
+* asymmetry.png (hemisphere asymmetry check)
+* RawMergedDMG.Rdata (basic summary statistics of demographics and other covariates)
+* RawMergedCT.Rdata (basic summary statistics of cortical ROIs)
+* correlations.Rdata (basic correlations between variables)
+* lm_SANS_simple.Rdata (summary data of regressions)
+* lm_SANS_site.Rdata (summary data of regressions, including site(s) as additional covariates)
+* lm_SAPS_simple.Rdata
+* lm_SAPS_site.Rdata
