@@ -69,4 +69,4 @@ segmented in the QC Steps
   * should output a series of .mgh files
 
 
-**Lauren, are these paths right? I.e.,"/usr/enigma/FSoutput/SURF"?  These seem to be on a local, machine-specific drive (i.e., not a networked filesystem monstrum, etc). Would place full path to output here and make sure this is accurate.  Also, would summarzie breifly what the output is so a naive visitor could get a sense of what was done here. **
+**Lauren, are these paths right? I.e.,"/usr/enigma/FSoutput/SURF"?  These seem to be on a local, machine-specific drive (i.e., not a networked filesystem monstrum, etc). Would place full path to output here and make sure this is accurate.  Also, would summarzie breifly what the output is so a naive visitor could get a sense of what was done here.**
