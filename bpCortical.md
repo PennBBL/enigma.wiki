@@ -1,33 +1,28 @@
 ENIGMA project for BP vs. HC cortical analysis
 
-**Step 0: selecting the sample.  Lauren, as the rest of the procedures are so proscribed by the consoritum, this step is perhaps the single most important part to document carefully.  Need to orient (presumably naive) reader to what the input subject data was, what criteria you used to select subjects, and where imaging data is.  Ask yourself: could Rastko/Adon/Mack recreate your work from this documentation?**
-
 Step 0: the sample
-* All subjects combined from the day2/fndm/nodra/effort studies
-* Freesurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
-* * note that of the original 287, 16 subjects were moved to the excluded folder following quality checking
-* For this project, only use those subjects which are BP or HC
-* * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
+* All subjects come from the combined day2/fndm/nodra/effort studies
+* FreeSurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
+ * note that of the original 287, 16 subjects were moved to the excluded folder following quality checking
+* For this project, only use those subjects which are BP or HC (n = 146)
+ * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
 
+IMPORTANT: Steps 1-2 were completed on the entire sample, and the files were later edited to remove all irrelevant subjects
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 
 * File location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/extract.sh
-* Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
-the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
-study
-
-**Lauren: where is the final path to this script? What did you edit on line 6? Where is the data you are pointing it to?**
+* Save the extract.sh script in the Parent Folder with your FreeSurfer output. 
 
 * run: sh extract.sh
 * output: 2 csv files listing cortical thickness and surface area measures
   1. first row header describes extracted regions
-  2. CorticalMeasuresENIGMA_ThickAvg.csv and CorticalMeasuresENIGMA_SurfAvg.csv
-  3. if there were other files in your parent directory, make sure to remove those rows
-
-**Critical: where is this output (CorticalMeasuresENIGMA_ThickAvg,CorticalMeasuresENIGMA_SurfAvg csvs)? I know you put this in your presentation, but please summarize what the results of your QA are  .**
-
+  2. CSV 1: CorticalMeasuresENIGMA_SurfAvg.csv
+  /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/CorticalMeasuresENIGMA_SurfAvg.csv
+  3. CSV 2: CorticalMeasuresENIGMA_ThickAvg.csv
+  /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/CorticalMeasuresENIGMA_ThickAvg.csv
+  4. Be sure to remove any rows from these files that are not subjects (ie. since there were other folders in the parent directory, a few lines had to be removed). 
 
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
