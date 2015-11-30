@@ -1,13 +1,19 @@
-ENIGMA project for SZ vs. HC cortical analysis
-Note: all scripts are under SZCortical in the ENIGMA repository
+ENIGMA project for BP vs. HC cortical analysis
 
 **Step 0: selecting the sample.  Lauren, as the rest of the procedures are so proscribed by the consoritum, this step is perhaps the single most important part to document carefully.  Need to orient (presumably naive) reader to what the input subject data was, what criteria you used to select subjects, and where imaging data is.  Ask yourself: could Rastko/Adon/Mack recreate your work from this documentation?**
+
+Step 0: the sample
+* All subjects combined from the day2/fndm/nodra/effort studies
+* Freesurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
+* * note that of the original 287, 16 subjects were moved to the excluded folder following quality checking
+* For this project, only use those subjects which are BP or HC
+* * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 
-* path: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+* File location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/extract.sh
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
 the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
 study
