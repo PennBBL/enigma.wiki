@@ -14,11 +14,10 @@ Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 
-* File location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/extract.sh
+* File location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. 
-* Parent folder: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
-
-* run: sh extract.sh
+  1. Parent folder: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
+  2. run: sh extract.sh
 * output: 2 csv files listing cortical thickness and surface area measures
   1. first row header describes extracted regions
   2. CSV 1: CorticalMeasuresENIGMA_SurfAvg.csv
@@ -26,12 +25,13 @@ Download the script for extracting SurfaceArea and Thickness Values: extract.sh
   3. CSV 2: CorticalMeasuresENIGMA_ThickAvg.csv
   /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/CorticalMeasuresENIGMA_ThickAvg.csv
   4. Be sure to remove any rows from these files that are not subjects (ie. since there were other folders in the parent directory, a few lines had to be removed). 
+* the csv files noted include subjects of all diagnoses
 
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
-* generate a log file of preliminary outliers before beginning formal QA
-  * scripts: outliers.R (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs)
-  * run in the parent folder: R --no-save --slave < outliers.R > outliers.log
+* script: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles/outliers.R
+* run in this folder with the raw files: R --no-save --slave < outliers.R > outliers.log
+* output: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles/outliers.log
 
 External Surface Method
 * create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels
