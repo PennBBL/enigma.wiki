@@ -2,7 +2,7 @@ ENIGMA project for BP vs. HC cortical analysis
 
 Step 0: the sample
 * All subjects come from the combined day2/fndm/nodra/effort studies
-* FreeSurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
+* FreeSurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults  [note that this location may change with reward study consolidation]
  * note that of the original 287, 15 subjects were moved to the excluded folder following quality checking
 * For this project, only use those subjects which are BP or HC (n = 146)
  * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
