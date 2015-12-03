@@ -56,6 +56,8 @@ QA Results
  * Thickness: 0.91% flagged
  * Surface Area: 1.04% flagged
 
+**would add your presentation to this folder; make as a PDF**
+
 Step 3: Generate Summary Statistics and Histogram Plots
 * scripts: ENIGMA_CortexROI_plots.R
  * location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/histograms/ENIGMA_CortexROI_plots.R 
@@ -78,5 +80,7 @@ Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 segmented in the QC Steps or that are not bipolar subjects
 * run the script: tcsh preproc_BP_HC.csh subjects
   * should output a series of .mgh files and .log files
+
+**would note final sample used for this analysis and probably make covariates file that agrees with FSGD file-- reason is that the multi-subject .mgh files have no subject header info, so are relying on order in FSGD file -- which should match a covariates file**
 
 For an overview of surface registration, refer to: https://surfer.nmr.mgh.harvard.edu/fswiki/SurfaceRegAndTemplates
