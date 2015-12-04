@@ -58,8 +58,7 @@ QA Results
 * ROI Flagged
  * Thickness: 0.91% flagged
  * Surface Area: 1.04% flagged
-
-**would add your presentation to this folder; make as a PDF**
+* Refer to BP_QA.pdf in github repository for more detailed information on the QA process
 
 Step 3: Generate Summary Statistics and Histogram Plots
 * scripts: ENIGMA_CortexROI_plots.R
