@@ -11,6 +11,8 @@ Step 0: the sample
  
     location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates
 
+    script to make covariates: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/bpEnigmaCortical_makecovs_20151130_ts.R
+
 IMPORTANT: Steps 1-2 were completed on the entire sample, and the files were later edited to remove all irrelevant subjects
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
