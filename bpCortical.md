@@ -53,6 +53,7 @@ External Surface Method
 
 QA Results
 * Good subjects: 272/287
+  * n=141 BP/HC  
   * 2 subjects were removed following ENIGMA QA
   * 13 subjects were removed following BBL QA
 * ROI Flagged
