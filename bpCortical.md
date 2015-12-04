@@ -7,8 +7,9 @@ Step 0: the sample
 * For this project, only use those subjects which are BP or HC (n = 146)
  * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
  * refer to covariates for all diagnoses: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_covariates_2015129.csv  
-
-**would add location to input data for covariates files, also path to script used to assemble covarites files-- and include in github repo**
+ 1. input files: day2_fndm_fndm2_meds_9-2-15.csv, effort_meds_9-2-15_dw.csv, FNDM_bipolarquestions.csv, n287_day2_fndm_nodra_effrt.csv, NODRA_bipolarquestions.csv, nodra_med_9-8-15.csv.
+ 
+    location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates
 
 IMPORTANT: Steps 1-2 were completed on the entire sample, and the files were later edited to remove all irrelevant subjects
 
