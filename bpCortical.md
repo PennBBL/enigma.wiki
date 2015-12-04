@@ -83,6 +83,8 @@ segmented in the QC Steps or that are not bipolar subjects
 * run the script: tcsh preproc_BP_HC.csh subjects
   * should output a series of .mgh files and .log files
 
-**would note final sample used for this analysis and probably make covariates file that agrees with FSGD file-- reason is that the multi-subject .mgh files have no subject header info, so are relying on order in FSGD file -- which should match a covariates file**
+Final sample: n= 141
+* Subject List: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/surfReg/n146_bpEnigmaCortical_bblid_scanid.txt
+* Covariates: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/surfReg/bpCovariates.csv
 
 For an overview of surface registration, refer to: https://surfer.nmr.mgh.harvard.edu/fswiki/SurfaceRegAndTemplates
