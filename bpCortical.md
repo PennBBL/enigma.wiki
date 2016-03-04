@@ -5,13 +5,13 @@ Step 0: the sample
 * FreeSurfer output: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults  [note that this location may change with reward study consolidation]
  * note that of the original 287, 15 subjects were moved to the excluded folder following quality checking
 * For this project, only use those subjects which are BP or HC (n = 146)
- * subject list: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
- * refer to covariates for all diagnoses: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/n146_bpEnigmaCortical_covariates_2015129.csv  
+ * subject list: /import/monstrum/enigma/cortical/bp/covariates/n146_bpEnigmaCortical_bblid_scanid.txt
+ * refer to covariates for all diagnoses: /import/monstrum/enigma/cortical/bp/covariates/n146_bpEnigmaCortical_covariates_2015129.csv  
  1. input files: day2_fndm_fndm2_meds_9-2-15.csv, effort_meds_9-2-15_dw.csv, FNDM_bipolarquestions.csv, n287_day2_fndm_nodra_effrt.csv, NODRA_bipolarquestions.csv, nodra_med_9-8-15.csv.
  
-    location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates
+    location: /import/monstrum/enigma/cortical/bp/covariates
 
-    script to make covariates: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/covariates/bpEnigmaCortical_makecovs_20151130_ts.R
+    script to make covariates: /import/monstrum/enigma/cortical/bp/covariates/bpEnigmaCortical_makecovs_20151130_ts.R
 
 IMPORTANT: Steps 1-2 were completed on the entire sample, and the files were later edited to remove all irrelevant subjects
 
@@ -19,29 +19,29 @@ Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 
-* File location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles
+* File location: /import/monstrum/enigma/cortical/progs
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. 
   1. Parent folder: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults
   2. run: sh extract.sh
 * output: 2 csv files listing cortical thickness and surface area measures
   1. first row header describes extracted regions
   2. CSV 1: CorticalMeasuresENIGMA_SurfAvg.csv
-  /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/CorticalMeasuresENIGMA_SurfAvg.csv
+  /import/monstrum/enigma/cortical/bp/qaOutput/CorticalMeasuresENIGMA_SurfAvg.csv
   3. CSV 2: CorticalMeasuresENIGMA_ThickAvg.csv
-  /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/CorticalMeasuresENIGMA_ThickAvg.csv
+  /import/monstrum/enigma/cortical/bp/qaOutput/CorticalMeasuresENIGMA_ThickAvg.csv
   4. Be sure to remove any rows from these files that are not subjects (ie. since there were other folders in the parent directory, a few lines had to be removed). 
 * the csv files noted include subjects of all diagnoses
 
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
-* script: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles/outliers.R
+* script: /import/monstrum/enigma/cortical/progs/enigma_outliers/outliers.R
 * run in this folder with the raw files: R --no-save --slave < outliers.R > outliers.log
-* output: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/rawFiles/outliers.log
+* output: /import/monstrum/enigma/cortical/progs/enigma_outliers/outliers.log
 
 External Surface Method
 * create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels
 * scripts: fsqc.sh 
-  Location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+  Location: /import/monstrum/enigma/cortical/progs
 * create a scripts directory under your subjects directory, within it run fsqc.sh
 * the script will output four .tif files for each subject and a website called index.html
 * view the images using: firefox index.html and scan each for poor labelling
@@ -63,14 +63,14 @@ QA Results
 
 Step 3: Generate Summary Statistics and Histogram Plots
 * scripts: ENIGMA_CortexROI_plots.R
- * location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/histograms/ENIGMA_CortexROI_plots.R 
+ * location: /import/monstrum/enigma/cortical/bp/histograms/ENIGMA_CortexROI_plots.R 
 * run in a folder with both of your csv files: R --no-save --slave < ENIGMA_CortexROI_plots.R 
- * location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/histograms 
+ * location: /import/monstrum/enigma/cortical/bp/histograms 
 * output: histograms and summary statistics for thickness and sa measures (series of PNG image files)
 
 Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 * scripts: preproc_BPHC.csh, templateSubjects.fsgd
-  * location: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/surfReg
+  * location: /import/monstrum/enigma/cortical/bp/surfReg
 * Move the script preproc_BP_HC.csh to the parent folder of your FreeSurfer output, and within this parent directory, create another folder for the surface script output
  * ex: /import/monstrum/day2_fndm_nodra_effrt_struct_comb/freesurferResults/YourSURFdirectory
 * open the preproc_BP_HC.csh script in any text editor and edit the environment parameters
@@ -85,7 +85,7 @@ segmented in the QC Steps or that are not bipolar subjects
   * should output a series of .mgh files and .log files
 
 Final sample: n= 141
-* Subject List: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/surfReg/n146_bpEnigmaCortical_bblid_scanid.txt
-* Covariates: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/BP_ENIGMA/surfReg/bpCovariates.csv
+* Subject List: /import/monstrum/enigma/cortical/bp/surfReg/n146_bpEnigmaCortical_bblid_scanid.txt
+* Covariates: /import/monstrum/enigma/cortical/bp/surfReg/bpCovariates.csv
 
 For an overview of surface registration, refer to: https://surfer.nmr.mgh.harvard.edu/fswiki/SurfaceRegAndTemplates
