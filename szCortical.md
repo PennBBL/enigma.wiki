@@ -19,7 +19,7 @@ Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
 Download the script for extracting SurfaceArea and Thickness Values: extract.sh
 
-* path: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+* path: /import/monstrum/enigma/cortical/progs
 * Save the extract.sh script in the Parent Folder with your FreeSurfer output. Open the extract.sh and edit
 the for loop (line 6) so that the ls command selects the subject folder naming scheme used in your 
 study
@@ -32,11 +32,11 @@ study
 Step 2: Quality Checking Cortical Measures
 Outlier Detection
 * generate a log file of preliminary outliers before beginning formal QA
-* scripts: outliers.R (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs)
+* scripts: outliers.R (/import/monstrum/enigma/cortical/progs)
 * run: R --no-save --slave < outliers.R > outliers.log
 External Surface Method
 * create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels
-* scripts: fsqc.sh (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs)
+* scripts: fsqc.sh (/import/monstrum/enigma/cortical/progs)
 * create a scripts directory under your subjects directory, within it run: source /Parent_Folder/scripts/fsqc.sh
 * the script will output for .tif files for each subject and a website called index.html
 * view the images using: firefox index.html and scan each for poor labelling
@@ -48,12 +48,12 @@ External Surface Method
 
 Step 3: Generate Summary Statistics and Histogram Plots
 * scripts: ENIGMA_CortexROI_plots.R
-* run in a folder with both of your csv files: R --no-save --slave < ENIGMA_CortexROI_plots.R (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/final_output/SZ_histograms/)
+* run in a folder with both of your csv files: R --no-save --slave < ENIGMA_CortexROI_plots.R (/import/monstrum/enigma/cortical/sz/histograms)
 * output: histograms and summary statistics for thickness and sa measures (series of PNG image files)
 
 Step 4: Co-register FreeSurfer Output for Vertexwise Surface Analysis
 * scripts: preproc_SZ_HC.csh, subjects.fsgd template
-  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+  * /import/monstrum/enigma/cortical/progs
 * Move the script preproc_SZ_HC.csh to the parent folder of your FreeSurfer output, and within this parent directory, create another folder for the surface script output
 * open the preproc_SZ_HC.csh script in any text editor and edit the environment parameters
   * setenv FREESURFER_HOME /usr/local/freesurfer-5.3.0_64bit
@@ -74,8 +74,8 @@ Necessary files (all in same directory):
 * CorticalMeasuresENIGMA_ThickAvg.csv
 * CorticalMeasuresENIGMA_SurfAvg.csv
 * Covariates.csv
-  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/SZ_EFFECT_SIZE/raw_files
-* script: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/SZ_EFFECT_SIZE/progs/SZ_CortReg_08062015.R
+  * /import/monstrum/enigma/cortical/sz/effectSizes/raw_files
+* script: /import/monstrum/enigma/cortical/sz/effectSizes/progs/SZ_CortReg_08062015.R
   * Before running the code the first time, you need to download & install the ppcor package,
 using the install.packages command. The R "library" command can then be used to make the package available within R
     * install.packages("ppcor")
@@ -91,9 +91,9 @@ Output
 Necessary files
 * CorticalMeasuresENIGMA_ThickAvg.csv
 * Covariates.csv
-  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/ENIGMA_NEG_POS/Covariates.csv
+  * /import/monstrum/enigma/cortical/sz/negpos/Covariates.csv
 * Script: 03b_negposSymp_full.R
-  * /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs
+  * /import/monstrum/enigma/cortical/progs
   * run: source('03b_negposSymp_full_20141103.R')
 
 Output
