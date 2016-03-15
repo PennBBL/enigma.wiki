@@ -7,6 +7,8 @@ Set-up Info
 * script path: /import/monstrum/enigma/cortical/sz/covariates/n370_merge_ENIGMA_version_12022016.R
 * input files: adminnew.csv, diagnosis.csv, sans.csv, wrat_scores_set1.csv, bblid_iq.csv, n370_enigma.csv, saps.csv, wratScores_set2.csv, medicine.csv, status_ageonset.csv
 Generate Covariates
+* run n370_merge_ENIGMA_version_12022016.R in RStudio from the same directory as the input files
+* original files pulled from Oracle via Lan (streamlined in code to create covariate file correlating with date of scan)
 
 
 **Before Analyses**
