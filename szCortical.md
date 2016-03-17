@@ -1,5 +1,5 @@
 ENIGMA project for SZ vs. HC cortical analysis
-* Note: all scripts are under SZCortical in the ENIGMA repository
+* Note: all scripts are under /import/monstrum/enigma/cortical/progs
 
 **Covariates**
 
