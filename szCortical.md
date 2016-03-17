@@ -11,6 +11,14 @@ Set-up Info
 Generate Covariates
 * run n370_merge_ENIGMA_version_12022016.R in RStudio from the same directory as the input files
 * original files pulled from Oracle via Lan (streamlined in code to create covariate file correlating with date of scan)
+    * exception: WRAT scores pulled and manually converted to IQ scores using the WRAT 3 and WRAT 4 manuals
+* SANS/SAPS conversion:
+    * SANS: sum of items 1-7, 9-12, 14-16, and 18-21
+    * SAPS: sum of items 1-6, 8-19, 21-24, and 26-33
+* CPZ Equivalences: follow the Woods et al. 2005 conversion table
+* AP refers to current antipsychotic use. Code: healthy controls=0, schizophrenia unmedicated=1, schizophrenia on atypical=2, schizophrenia on typical=3, schizophrenia on both atypical and typical=4
+* Sex: Males=1, Females=2
+* HAND is handedness: 0=Right, 1=Left, 2=Ambidextrous
 
 
 **Before Analyses**
