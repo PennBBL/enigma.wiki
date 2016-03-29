@@ -4,9 +4,9 @@ ENIGMA project for SZ vs. HC cortical analysis
 **Covariates**
 
 Set-up Info
-* file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_15032016.csv
-* script path: /import/monstrum/enigma/cortical/sz/covariates/n370_merge_ENIGMA_version_12022016.R
-* input files: adminnew.csv, diagnosis.csv, sans.csv, wrat_scores_set1.csv, bblid_iq.csv, n370_enigma.csv, saps.csv, wratScores_set2.csv, medicine.csv, status_ageonset.csv
+* file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_29032016.csv
+* script path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covs_03292016.R
+* input files: adminnew.csv, diagnosis.csv, sans.csv, wrat_scores_set1.csv, bblid_iq.csv, n370_enigma.csv, saps.csv, wratScores_set2.csv, medicine.csv, status_ageonset.csv, site.csv
 
 Generate Covariates
 * run n370_merge_ENIGMA_version_12022016.R in RStudio from the same directory as the input files
@@ -19,6 +19,7 @@ Generate Covariates
 * AP refers to current antipsychotic use. Code: healthy controls=0, schizophrenia unmedicated=1, schizophrenia on atypical=2, schizophrenia on typical=3, schizophrenia on both atypical and typical=4
 * Sex: Males=1, Females=2
 * HAND is handedness: 0=Right, 1=Left, 2=Ambidextrous
+* Site: 1 = 808922 - MGI2_PENN, 0 for all others
 
 
 **Before Analyses**
