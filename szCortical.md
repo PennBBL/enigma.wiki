@@ -4,8 +4,8 @@ ENIGMA project for SZ vs. HC cortical analysis
 **Covariates**
 
 Set-up Info
-* file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_29032016.csv
-* script path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covs_03292016.R
+* file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_04042016.csv
+* script path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covs_20160408_Final.R
 * input files: adminnew.csv, diagnosis.csv, sans.csv, wrat_scores_set1.csv, bblid_iq.csv, n370_enigma.csv, saps.csv, wratScores_set2.csv, medicine.csv, status_ageonset.csv, site.csv
 
 Generate Covariates
