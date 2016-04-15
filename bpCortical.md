@@ -6,7 +6,7 @@ Step 0: the sample
  * note that of the original 287, 15 subjects were moved to the excluded folder following quality checking
 * For this project, only use those subjects which are BP or HC (n = 146)
  * subject list: /data/joy/BBL/projects/enigmaSzBp/covariates/bp/n146_bpEnigmaCortical_bblid_scanid.txt
- * refer to covariates for all diagnoses: /import/monstrum/enigma/cortical/bp/covariates/n146_bpEnigmaCortical_covariates_2015129.csv  
+ * refer to covariates for all diagnoses: /data/joy/BBL/projects/enigmaSzBp/covariates/bp/n146_bpEnigmaCortical_covariates_2015129.csv  
  1. input files: day2_fndm_fndm2_meds_9-2-15.csv, effort_meds_9-2-15_dw.csv, FNDM_bipolarquestions.csv, n287_day2_fndm_nodra_effrt.csv, NODRA_bipolarquestions.csv, nodra_med_9-8-15.csv.
  
     location: /data/joy/BBL/projects/enigmaSzBp/covariates/bp
