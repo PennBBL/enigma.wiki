@@ -1,15 +1,16 @@
 ENIGMA project for SZ vs. HC cortical analysis
-* Note: all scripts are under /data/joy/BBL/projects/enigmaSzBp/cortical/progs
+
+Note: all scripts are under /data/joy/BBL/projects/enigmaSzBp/cortical/progs. However the covariates file does not work on chead. 
 
 **Covariates**
 
 Set-up Info
-* file path: /data/joy/BBL/projects/enigmaSzBp/covariates/sz/n370_ENIGMA_covariates_04042016.csv
-* script path: /data/joy/BBL/projects/enigmaSzBp/covariates/sz/n370_ENIGMA_covs_20160408_Final.R
+* file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_04042016.csv
+* script path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covs_20160524.R
 * input files: adminnew.csv, diagnosis.csv, sans.csv, wrat_scores_set1.csv, bblid_iq.csv, n370_enigma.csv, saps.csv, wratScores_set2.csv, medicine.csv, status_ageonset.csv, site.csv
 
 Generate Covariates
-* run n370_merge_ENIGMA_version_12022016.R in RStudio from the same directory as the input files
+* run n370_ENIGMA_covs_20160524.R in RStudio from the same directory as the input files
 * original files pulled from Oracle via Lan (streamlined in code to create covariate file correlating with date of scan)
     * exception: WRAT scores pulled and manually converted to IQ scores using the WRAT 3 and WRAT 4 manuals
 * SANS/SAPS conversion:
@@ -84,12 +85,12 @@ Necessary files (all in same directory):
 * CorticalMeasuresENIGMA_SurfAvg.csv
 * Covariates.csv
   * /data/joy/BBL/projects/enigmaSzBp/cortical/sz/effectSizes/raw_files
-* script: /data/joy/BBL/projects/enigmaSzBp/cortical/sz/effectSizes/progs/SZ_CortReg_08062015.R
+* script: /data/joy/BBL/projects/enigmaSzBp/cortical/sz/effectSizes/progs/SZ_CortReg_20160420_share.R
   * Before running the code the first time, you need to download & install the ppcor package,
 using the install.packages command. The R "library" command can then be used to make the package available within R
     * install.packages("ppcor")
     * library(ppcor)
-  * run in R: source("SZ_CortReg_20150522.R")
+  * run in R: source("SZ_CortReg_20160420_share.R")
 
 Output
 * EffectSizes and Models .Rdata files that just store effect sizes and full model statistics
@@ -101,6 +102,7 @@ Necessary files
 * CorticalMeasuresENIGMA_ThickAvg.csv
 * Covariates.csv
   * /data/joy/BBL/projects/enigmaSzBp/cortical/sz/negpos/Covariates.csv
+  * Need to copy this from monstrum after you generate it. 
 * Script: 03b_negposSymp_full.R
   * /data/joy/BBL/projects/enigmaSzBp/cortical/progs
   * run: source('03b_negposSymp_full_20141103.R')
