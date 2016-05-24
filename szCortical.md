@@ -2,7 +2,7 @@ ENIGMA project for SZ vs. HC cortical analysis
 
 Note: all scripts are under /data/joy/BBL/projects/enigmaSzBp/cortical/progs. However the covariates file does not work on chead. 
 
-**Covariates**
+#Covariates
 
 Set-up Info
 * file path: /import/monstrum/enigma/cortical/sz/covariates/n370_ENIGMA_covariates_04042016.csv
@@ -23,7 +23,7 @@ Generate Covariates
 * Site: 1 = 808922 - MGI2_PENN, 0 for all others
 
 
-**Before Analyses**
+#Before Analyses
 
 Step 1: Extract and Organize Cortical Measures (FreeSurfer)
 
@@ -76,7 +76,7 @@ segmented in the QC Steps
 * run the script: tcsh preproc_SZ_HC.csh subjects
   * should output a series of .mgh files
 
-**Effect Size Rankings for Population-based Cohorts**
+#Effect Size Rankings for Population-based Cohorts
 
 Objective: association analysis for the cortical regions
 
@@ -96,7 +96,7 @@ Output
 * EffectSizes and Models .Rdata files that just store effect sizes and full model statistics
 * The model statistics can be used for follow-up analyses
 
-**Associations of cortical gray matter thickness and negative/positive symptoms**
+#Associations of cortical gray matter thickness and negative/positive symptoms
 
 Necessary files
 * CorticalMeasuresENIGMA_ThickAvg.csv
